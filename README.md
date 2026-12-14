@@ -1,6 +1,6 @@
 # ⚡ NexusCrypto Terminal — Live CoinGecko Dashboard
 
-A real-time, modular cryptocurrency market analytics dashboard powered by the **CoinGecko Public/Demo REST API**, built with semantic HTML5, modern CSS3, and ES6 JavaScript modules.
+A real-time, modular cryptocurrency market analytics dashboard powered by the **CoinGecko Public/Demo REST API**, built with HTML5, CSS3, and Vanilla JavaScript.
 
 ## 🚀 Features
 
@@ -14,7 +14,7 @@ A real-time, modular cryptocurrency market analytics dashboard powered by the **
 ## 📁 Project Architecture
 
 ```text
-nexus-crypto-dashboard/
+coingecko-api/
 ├── index.html          # Semantic HTML layout
 ├── css/
 │   └── style.css       # Responsive dark terminal UI & animations
