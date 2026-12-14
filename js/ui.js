@@ -9,7 +9,7 @@ const currencySymbols = {
 
 let chartInstance = null;
 
-export function formatMoney(num, currency = 'usd') {
+function formatMoney(num, currency = 'usd') {
     if (num === null || num === undefined) return 'N/A';
     const sym = currencySymbols[currency] || '$';
     if (num >= 1e12) return `${sym}${(num / 1e12).toFixed(2)}T`;
@@ -19,7 +19,7 @@ export function formatMoney(num, currency = 'usd') {
     return `${sym}${num.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-export function playAlertChime() {
+function playAlertChime() {
     try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = ctx.createOscillator();
@@ -33,12 +33,10 @@ export function playAlertChime() {
         gain.connect(ctx.destination);
         osc.start();
         osc.stop(ctx.currentTime + 0.4);
-    } catch (e) {
-        // Ignore audio autoplay blocks
-    }
+    } catch (e) {}
 }
 
-export function showToast(htmlMessage) {
+function showToast(htmlMessage) {
     const container = document.getElementById('toastContainer');
     const toast = document.createElement('div');
     toast.className = 'toast';
@@ -48,7 +46,7 @@ export function showToast(htmlMessage) {
     setTimeout(() => toast.remove(), 6000);
 }
 
-export function createSparklineSVG(prices, isPositive) {
+function createSparklineSVG(prices, isPositive) {
     if (!prices || prices.length < 2) return '';
     const width = 100;
     const height = 30;
@@ -68,7 +66,7 @@ export function createSparklineSVG(prices, isPositive) {
     </svg>`;
 }
 
-export function renderTickerTape(coins, currency) {
+function renderTickerTape(coins, currency) {
     const top12 = coins.slice(0, 12);
     const itemsHTML = top12.map(c => {
         const chg = c.price_change_percentage_24h || 0;
@@ -82,7 +80,7 @@ export function renderTickerTape(coins, currency) {
     document.getElementById('tickerTape').innerHTML = itemsHTML + itemsHTML;
 }
 
-export function renderKPIs(coins, currency) {
+function renderKPIs(coins, currency) {
     if (!coins.length) return;
 
     const totalMcap = coins.reduce((sum, c) => sum + (c.market_cap || 0), 0);
@@ -105,7 +103,7 @@ export function renderKPIs(coins, currency) {
     document.getElementById('sentimentNeedle').style.left = `${score}%`;
 }
 
-export function renderPriceChart(prices, currency, chartDays) {
+function renderPriceChart(prices, currency, chartDays) {
     const ctx = document.getElementById('priceChart').getContext('2d');
     const labels = prices.map(p => {
         const d = new Date(p[0]);
