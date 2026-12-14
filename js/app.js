@@ -1,13 +1,3 @@
-import { getMarketData, getCoinHistory } from './api.js';
-import {
-    formatMoney,
-    showToast,
-    createSparklineSVG,
-    renderTickerTape,
-    renderKPIs,
-    renderPriceChart
-} from './ui.js';
-
 const POLL_SECONDS = 30;
 
 const state = {
@@ -24,9 +14,6 @@ const state = {
     countdown: POLL_SECONDS
 };
 
-// ==========================================
-// DATA SYNC & CHART LOADING
-// ==========================================
 async function syncMarketData(isAutoRefresh = false) {
     const refreshBtn = document.getElementById('refreshBtn');
     const errBanner = document.getElementById('errorBanner');
@@ -75,9 +62,6 @@ function selectCoin(coinId, label) {
     loadSelectedChart();
 }
 
-// ==========================================
-// SIDEBAR WIDGETS (CONVERTER & ALERTS)
-// ==========================================
 function populateToolDropdowns(coins) {
     const convSel = document.getElementById('convCoinSelect');
     const alertSel = document.getElementById('alertCoinSelect');
@@ -140,9 +124,6 @@ function evaluatePriceAlerts(coins) {
     }
 }
 
-// ==========================================
-// TABLE RENDERING & FILTERING
-// ==========================================
 function toggleWatchlist(coinId) {
     if (state.watchlist.includes(coinId)) {
         state.watchlist = state.watchlist.filter(id => id !== coinId);
@@ -226,11 +207,7 @@ function renderMarketTable(flash = false) {
     }).join('');
 }
 
-// ==========================================
-// EVENT LISTENERS (DELEGATED & DIRECT)
-// ==========================================
 function setupEventListeners() {
-    // Table Row Clicks & Star Watchlist Clicks
     document.getElementById('cryptoTableBody').addEventListener('click', (e) => {
         const starBtn = e.target.closest('.star-btn');
         if (starBtn) {
@@ -244,7 +221,6 @@ function setupEventListeners() {
         }
     });
 
-    // Ticker Tape Clicks
     document.getElementById('tickerTape').addEventListener('click', (e) => {
         const item = e.target.closest('.ticker-item[data-coin-id]');
         if (item) {
@@ -252,7 +228,6 @@ function setupEventListeners() {
         }
     });
 
-    // Table Column Header Sorting
     document.querySelectorAll('th[data-sort]').forEach(th => {
         th.addEventListener('click', () => {
             const key = th.dataset.sort;
@@ -266,7 +241,6 @@ function setupEventListeners() {
         });
     });
 
-    // Filter Tabs
     document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
@@ -276,12 +250,10 @@ function setupEventListeners() {
         });
     });
 
-    // Search & Converter
     document.getElementById('searchInput').addEventListener('input', () => renderMarketTable(false));
     document.getElementById('convAmount').addEventListener('input', updateConverter);
     document.getElementById('convCoinSelect').addEventListener('change', updateConverter);
 
-    // Currency & Chart Timeframe
     document.getElementById('currencySelect').addEventListener('change', (e) => {
         state.currency = e.target.value;
         syncMarketData(false);
@@ -293,10 +265,8 @@ function setupEventListeners() {
         loadSelectedChart();
     });
 
-    // Manual Refresh
     document.getElementById('refreshBtn').addEventListener('click', () => syncMarketData(true));
 
-    // Add & Remove Price Alerts
     document.getElementById('addAlertBtn').addEventListener('click', () => {
         const coinId = document.getElementById('alertCoinSelect').value;
         const target = parseFloat(document.getElementById('alertTargetInput').value);
@@ -324,9 +294,6 @@ function setupEventListeners() {
     });
 }
 
-// ==========================================
-// INITIALIZE APPLICATION
-// ==========================================
 function init() {
     setupEventListeners();
     renderAlertsList();
